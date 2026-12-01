@@ -1,62 +1,482 @@
+
+/* ==============================
+   GALLERY SECTION
+============================== */
+
 .gallery-section {
-  background: #000;
+  background: #080808;
+  color: #fff;
+  padding: 80px 6%;
   text-align: center;
+  min-height: 500px;
 }
 
-.gallery-grid,.instagram-media {
-  max-width: 1200px;
+.gallery-heading {
+  margin-bottom: 35px;
+}
+
+.gallery-tag {
+  color: #ffb347;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: 700;
+}
+
+.gallery-heading h1 {
+  font-size: clamp(32px, 5vw, 52px);
+  margin: 15px 0;
+  font-weight: 800;
+  color: #fff;
+}
+
+.gallery-heading p {
+  color: #aaa;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+
+/* ==============================
+   IMAGE / VIDEO BUTTONS
+============================== */
+
+.switch-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 35px 0 45px;
+}
+
+.switch-buttons button {
+  padding: 13px 30px;
+  border: 1px solid #444;
+  border-radius: 30px;
+  background: #171717;
+  color: #fff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  transition: .3s ease;
+}
+
+.switch-buttons button:hover {
+  border-color: #ffad42;
+  color: #ffad42;
+}
+
+.switch-buttons button.active {
+  background: linear-gradient(135deg, #ff9800, #ff5722);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 5px 20px rgba(255, 152, 0, .25);
+}
+
+
+/* ==============================
+   IMAGE GRID
+============================== */
+
+.gallery-grid {
+  max-width: 1250px;
   margin: auto;
   display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  background: #171717;
+  border: 1px solid #262626;
 }
 
 .gallery-item img {
   width: 100%;
-  border-radius: 18px;
-  transition: .4s;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .5s ease, filter .5s ease;
 }
 
 .gallery-item:hover img {
-  transform: scale(1.12);
+  transform: scale(1.08);
+  filter: brightness(.65);
 }
 
-@media(max-width:768px){
-  .gallery-grid,.instagram-media { grid-template-columns: 1fr; }
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  transition: opacity .3s ease;
+  pointer-events: none;
+}
+
+.gallery-item:hover .image-overlay {
+  opacity: 1;
+}
+
+.zoom-icon {
+  font-size: 40px;
+  color: #ffad42;
 }
 
 
+/* ==============================
+   VIDEO GALLERY
+============================== */
 
-.switch-buttons{
-    display:flex;
-    justify-content:center;
-    gap:15px;
-    margin:30px 0;
+.video-item {
+  overflow: hidden;
+  border-radius: 16px;
+  background: #171717;
+  border: 1px solid #333;
 }
 
-.switch-buttons button{
-    padding:12px 30px;
-    border:none;
-    border-radius:30px;
-    background:#222;
-    color:#fff;
-    cursor:pointer;
-    font-size:16px;
-    transition:.3s;
+.video-item video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
-.switch-buttons button:hover{
-    background:#444;
+.instagram-card {
+  background: linear-gradient(145deg, #24172c, #111);
+  border: 1px solid #49304d;
+  border-radius: 16px;
+  padding: 35px 20px;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: .3s ease;
 }
 
-.switch-buttons button.active{
-    background:#ff9800;
-    color:#fff;
+.instagram-card:hover {
+  transform: translateY(-6px);
+  border-color: #ff9800;
 }
 
-/* .gallery-item img, */
-/* .gallery-item video{
-    width:100%;
-    border-radius:18px;
-    display:block;
-} */
+.instagram-icon {
+  font-size: 45px;
+  color: #ff8a65;
+}
+
+.instagram-card h3 {
+  font-size: 18px;
+  margin: 15px 0 5px;
+}
+
+.instagram-card p {
+  color: #bbb;
+  font-size: 13px;
+}
+
+.instagram-link {
+  color: #ffad42;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+
+/* ==============================
+   FULL SCREEN LIGHTBOX
+============================== */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 99999;
+
+  background: rgba(0, 0, 0, .96);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: lightboxFade .25s ease;
+}
+
+@keyframes lightboxFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.lightbox-content {
+  width: 80%;
+  height: 82%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: pan-y;
+}
+
+.lightbox-content img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 0 40px rgba(0, 0, 0, .5);
+  animation: imageZoom .3s ease;
+}
+
+@keyframes imageZoom {
+  from {
+    transform: scale(.94);
+    opacity: .5;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+
+/* ==============================
+   CLOSE BUTTON
+============================== */
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+
+  width: 48px;
+  height: 48px;
+
+  border: 1px solid #555;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+
+  font-size: 32px;
+  line-height: 1;
+
+  cursor: pointer;
+  z-index: 5;
+  transition: .3s ease;
+}
+
+.lightbox-close:hover {
+  background: #ff9800;
+  border-color: #ff9800;
+  transform: rotate(90deg);
+}
+
+
+/* ==============================
+   NEXT / PREVIOUS BUTTONS
+============================== */
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 55px;
+  height: 55px;
+
+  border: 1px solid #666;
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+
+  font-size: 23px;
+  cursor: pointer;
+  z-index: 5;
+
+  transition: .3s ease;
+}
+
+.lightbox-nav:hover {
+  background: #ff9800;
+  border-color: #ff9800;
+  color: #fff;
+}
+
+.previous-btn {
+  left: 30px;
+}
+
+.next-btn {
+  right: 30px;
+}
+
+
+/* ==============================
+   IMAGE COUNTER AND CAPTION
+============================== */
+
+.image-counter {
+  position: absolute;
+  top: 35px;
+  left: 35px;
+
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 2px;
+
+  background: rgba(255, 255, 255, .12);
+  padding: 10px 18px;
+  border-radius: 30px;
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 25px;
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 992px) {
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .lightbox-content {
+    width: 85%;
+  }
+
+  .previous-btn {
+    left: 12px;
+  }
+
+  .next-btn {
+    right: 12px;
+  }
+
+}
+
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 600px) {
+
+  .gallery-section {
+    padding: 55px 15px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gallery-item {
+    border-radius: 10px;
+  }
+
+  .gallery-heading p {
+    font-size: 13px;
+  }
+
+  .switch-buttons {
+    gap: 10px;
+    margin: 25px 0 30px;
+  }
+
+  .switch-buttons button {
+    padding: 11px 23px;
+    font-size: 14px;
+  }
+
+  .lightbox-content {
+    width: 100%;
+    height: 75%;
+    padding: 0 12px;
+  }
+
+  .lightbox-content img {
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 5px;
+  }
+
+  .lightbox-close {
+    top: 15px;
+    right: 15px;
+    width: 42px;
+    height: 42px;
+    font-size: 27px;
+  }
+
+  .image-counter {
+    top: 23px;
+    left: 15px;
+    font-size: 12px;
+    padding: 8px 13px;
+  }
+
+  .lightbox-nav {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+  }
+
+  .previous-btn {
+    left: 8px;
+  }
+
+  .next-btn {
+    right: 8px;
+  }
+
+  .lightbox-caption {
+    bottom: 20px;
+    font-size: 9px;
+    letter-spacing: 2px;
+  }
+
+  .video-item video {
+    min-height: 150px;
+  }
+
+  .instagram-card {
+    padding: 22px 10px;
+  }
+
+  .instagram-card h3 {
+    font-size: 14px;
+  }
+
+  .instagram-card p {
+    font-size: 11px;
+  }
+
+}
