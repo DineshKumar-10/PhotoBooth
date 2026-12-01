@@ -1,34 +1,38 @@
 
 <section class="gallery-section">
 
-  <!-- Gallery Heading -->
+  <!-- Gallery heading -->
   <div class="gallery-heading">
-    <span class="gallery-tag">MAGIZHMAGIC TOUCH</span>
+    <p class="gallery-tag">MAGIZH MAGIC TOUCH</p>
     <h1>Our Gallery</h1>
-    <p>Real moments, beautiful memories and unforgettable experiences.</p>
+    <p class="subtitle">
+      Real moments, beautiful memories and unforgettable event experiences.
+    </p>
   </div>
 
-  <!-- Image / Video Tabs -->
+  <!-- Images / Videos buttons -->
   <div class="switch-buttons">
 
     <button
+      type="button"
       [class.active]="activeTab === 'images'"
-      (click)="activeTab = 'images'">
-
-      <span>▧</span> Images
+      (click)="showImages()">
+      <span>📸</span> Images
     </button>
 
     <button
+      type="button"
       [class.active]="activeTab === 'videos'"
-      (click)="activeTab = 'videos'">
-
-      <span>▷</span> Videos
+      (click)="showVideos()">
+      <span>▶</span> Videos
     </button>
 
   </div>
 
   <!-- IMAGE GALLERY -->
-  <div class="gallery-grid" *ngIf="activeTab === 'images'">
+  <div
+    class="gallery-grid image-grid"
+    *ngIf="activeTab === 'images'">
 
     <div
       class="gallery-item"
@@ -37,11 +41,10 @@
 
       <img
         [src]="img"
-        [alt]="'MagizhMagicTouch Photo Booth Gallery Image ' + (i + 1)"
+        alt="Magizh Magic Touch photo booth event"
         loading="lazy">
 
       <div class="image-overlay">
-        <span class="zoom-icon">⌕</span>
         <span>View Image</span>
       </div>
 
@@ -50,71 +53,84 @@
   </div>
 
   <!-- VIDEO GALLERY -->
-  <div class="gallery-grid video-grid"
-       *ngIf="activeTab === 'videos'">
+  <div
+    class="video-gallery"
+    *ngIf="activeTab === 'videos'">
 
-    <div
-      class="video-item"
-      *ngFor="let video of videos">
+    <h2>Our Event Videos</h2>
 
-      <video
-        controls
-        preload="metadata"
-        playsinline>
+    <p class="video-description">
+      Watch our photo booth experiences and special event moments.
+    </p>
 
-        <source [src]="video" type="video/mp4">
+    <!-- Three local MP4 videos -->
+    <div class="video-grid">
 
-        Your browser does not support video.
-      </video>
+      <div
+        class="video-card"
+        *ngFor="let video of videos; let i = index">
+
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          controlsList="nodownload">
+
+          <source [src]="video" type="video/mp4">
+
+          Your browser does not support HTML5 video.
+
+        </video>
+
+        <div class="video-caption">
+          Event Video {{ i + 1 }}
+        </div>
+
+      </div>
 
     </div>
 
     <!-- Instagram Reels -->
-    <a
-      class="instagram-card"
-      href="https://www.instagram.com/reel/DTc80kQj2hU/"
-      target="_blank"
-      rel="noopener noreferrer">
+    <div class="instagram-section">
 
-      <span class="instagram-icon">◎</span>
-      <h3>Watch on Instagram</h3>
-      <p>Explore our Photo Booth moments</p>
-      <span class="instagram-link">Watch Reel ↗</span>
+      <h2>More Moments on Instagram</h2>
 
-    </a>
+      <p class="video-description">
+        Explore more of our celebrations and photo booth experiences.
+      </p>
 
-    <a
-      class="instagram-card"
-      href="https://www.instagram.com/reel/DbGDsecv72F/"
-      target="_blank"
-      rel="noopener noreferrer">
+      <div class="instagram-grid">
 
-      <span class="instagram-icon">◎</span>
-      <h3>Watch on Instagram</h3>
-      <p>See our event experiences</p>
-      <span class="instagram-link">Watch Reel ↗</span>
+        <div
+          class="instagram-card"
+          *ngFor="let reel of instagramReels">
 
-    </a>
+          <blockquote
+            class="instagram-media"
+            [attr.data-instgrm-permalink]="reel.url"
+            data-instgrm-version="14"
+            data-instgrm-captioned>
 
-    <a
-      class="instagram-card"
-      href="https://www.instagram.com/reel/DUvX4eRj1nW/"
-      target="_blank"
-      rel="noopener noreferrer">
+            <a
+              [href]="reel.url"
+              target="_blank"
+              rel="noopener noreferrer">
+              Watch this Reel on Instagram
+            </a>
 
-      <span class="instagram-icon">◎</span>
-      <h3>Watch on Instagram</h3>
-      <p>Discover more beautiful memories</p>
-      <span class="instagram-link">Watch Reel ↗</span>
+          </blockquote>
 
-    </a>
+        </div>
+
+      </div>
+
+    </div>
 
   </div>
 
 </section>
 
-
-<!-- FULL SCREEN IMAGE LIGHTBOX -->
+<!-- IMAGE LIGHTBOX / PREVIEW -->
 <div
   class="lightbox"
   *ngIf="selectedImage"
@@ -123,34 +139,25 @@
   aria-modal="true"
   aria-label="Image preview">
 
-  <!-- Close Button -->
+  <!-- Close button -->
   <button
-    class="lightbox-close"
     type="button"
+    class="lightbox-close"
     aria-label="Close image preview"
     (click)="close(); $event.stopPropagation()">
-
     &times;
-
   </button>
 
-  <!-- Image Counter -->
-  <div class="image-counter">
-    {{ (selectedIndex ?? 0) + 1 }} / {{ images.length }}
-  </div>
-
-  <!-- Previous Button -->
+  <!-- Previous button -->
   <button
-    class="lightbox-nav previous-btn"
     type="button"
+    class="lightbox-nav previous-button"
     aria-label="Previous image"
     (click)="previous(); $event.stopPropagation()">
-
     &#10094;
-
   </button>
 
-  <!-- Selected Image -->
+  <!-- Image -->
   <div
     class="lightbox-content"
     (click)="$event.stopPropagation()"
@@ -159,24 +166,21 @@
 
     <img
       [src]="selectedImage"
-      alt="MagizhMagicTouch enlarged gallery image">
+      alt="Magizh Magic Touch gallery preview">
+
+    <p class="image-counter">
+      {{ (selectedIndex ?? 0) + 1 }} / {{ images.length }}
+    </p>
 
   </div>
 
-  <!-- Next Button -->
+  <!-- Next button -->
   <button
-    class="lightbox-nav next-btn"
     type="button"
+    class="lightbox-nav next-button"
     aria-label="Next image"
     (click)="next(); $event.stopPropagation()">
-
     &#10095;
-
   </button>
-
-  <!-- Bottom Information -->
-  <div class="lightbox-caption">
-    MAGIZHMAGIC TOUCH | OUR GALLERY
-  </div>
 
 </div>
