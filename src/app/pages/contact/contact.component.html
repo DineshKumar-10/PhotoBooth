@@ -1,8 +1,13 @@
+
 <div class="contact-wrapper">
   <h2>Contact Us</h2>
   <p class="subtitle">We’d love to hear from you</p>
 
-  <form #contactForm="ngForm" (ngSubmit)="submit(contactForm)" novalidate>
+  <form
+    #contactForm="ngForm"
+    (ngSubmit)="submit(contactForm)"
+    novalidate
+  >
 
     <!-- Name -->
     <div class="form-group">
@@ -13,8 +18,10 @@
         required
         minlength="3"
         placeholder=" "
+        [disabled]="isSubmitting"
       />
       <label>Name *</label>
+
       <small *ngIf="contactForm.submitted && contactForm.controls['name']?.invalid">
         Name is required (min 3 letters)
       </small>
@@ -29,8 +36,10 @@
         required
         pattern="[6-9]{1}[0-9]{9}"
         placeholder=" "
+        [disabled]="isSubmitting"
       />
       <label>Phone *</label>
+
       <small *ngIf="contactForm.submitted && contactForm.controls['phone']?.invalid">
         Enter valid 10-digit mobile number
       </small>
@@ -45,20 +54,28 @@
         required
         pattern="^[a-zA-Z0-9._%+-]+@gmail\.com$"
         placeholder=" "
+        [disabled]="isSubmitting"
       />
       <label>Email *</label>
+
       <small *ngIf="contactForm.submitted && contactForm.controls['email']?.errors?.['required']">
         Email is required
       </small>
+
       <small *ngIf="contactForm.submitted && contactForm.controls['email']?.errors?.['pattern']">
         Please enter a Gmail address (@gmail.com)
       </small>
     </div>
 
     <!-- Event Type -->
-    <div class="form-group" >
-      <select name="eventType" ngModel required >
-        <option value="" >Select Booking</option>
+    <div class="form-group">
+      <select
+        name="eventType"
+        ngModel
+        required
+        [disabled]="isSubmitting"
+      >
+        <option value="">Select Booking</option>
         <option value="Birthday Event">Birthday Event</option>
         <option value="Engagement">Engagement</option>
         <option value="Wedding Event">Wedding Event</option>
@@ -67,6 +84,7 @@
         <option value="Anniversary">Anniversary</option>
         <option value="Other">Other</option>
       </select>
+
       <small *ngIf="contactForm.submitted && contactForm.controls['eventType']?.invalid">
         Event type required
       </small>
@@ -74,7 +92,14 @@
 
     <!-- Date -->
     <div class="form-group">
-      <input type="date" name="date" ngModel required />
+      <input
+        type="date"
+        name="date"
+        ngModel
+        required
+        [disabled]="isSubmitting"
+      />
+
       <small *ngIf="contactForm.submitted && contactForm.controls['date']?.invalid">
         Date is required
       </small>
@@ -82,49 +107,32 @@
 
     <!-- Time -->
     <div class="form-group">
-      <input type="time" name="time" ngModel required />
+      <input
+        type="time"
+        name="time"
+        ngModel
+        required
+        [disabled]="isSubmitting"
+      />
     </div>
 
     <!-- City -->
     <div class="form-group">
-      <select name="city" ngModel required>
+      <select
+        name="city"
+        ngModel
+        required
+        [disabled]="isSubmitting"
+      >
         <option value="">Select City</option>
         <option value="Chennai">Chennai</option>
-        <!-- <option value="Vellore">Vellore</option> -->
         <option value="Kanchipuram">Kanchipuram</option>
-        <!-- <option value="Ranipet">Ranipet</option> -->
-        <!-- <option value="Tiruvannamalai">Tiruvannamalai</option> -->
       </select>
+
       <small *ngIf="contactForm.submitted && contactForm.controls['city']?.invalid">
         Please select a valid city
       </small>
     </div>
-
-    <!-- State -->
-
-    <!-- <div class="form-group">
-      <select name="state" ngModel required>
-        <option value="">Select State</option>
-        <option value="Tamil Nadu">Tamil Nadu</option>
-      </select>
-    </div> -->
-
-    <!-- Pincode -->
-
-    <!-- <div class="form-group">
-      <input
-        type="text"
-        name="pincode"
-        ngModel
-        required
-        pattern="[0-9]{6}"
-        placeholder=" "
-      />
-      <label>Pincode</label>
-      <small *ngIf="contactForm.submitted && contactForm.controls['pincode']?.invalid">
-        Enter valid 6-digit pincode
-      </small>
-    </div> -->
 
     <!-- Message -->
     <div class="form-group">
@@ -134,20 +142,40 @@
         required
         rows="4"
         placeholder=" "
+        [disabled]="isSubmitting"
       ></textarea>
+
       <label>Message</label>
+
       <small *ngIf="contactForm.submitted && contactForm.controls['message']?.invalid">
         Enter message
       </small>
     </div>
 
-    <button type="submit" [disabled]="contactForm.invalid">
-      Send Message
+    <!-- Submit Button -->
+    <button
+      type="submit"
+      [disabled]="contactForm.invalid || isSubmitting"
+    >
+      <ng-container *ngIf="isSubmitting">
+        Sending...
+      </ng-container>
+
+      <ng-container *ngIf="!isSubmitting">
+        Send Message
+      </ng-container>
     </button>
 
   </form>
 
-  <p class="success" *ngIf="success">
+  <!-- Success Message -->
+  <p class="success" *ngIf="success" role="status" aria-live="polite">
     Message sent successfully!
   </p>
+
+  <!-- Error Message -->
+  <p class="error" *ngIf="errorMessage" role="alert">
+    {{ errorMessage }}
+  </p>
+
 </div>

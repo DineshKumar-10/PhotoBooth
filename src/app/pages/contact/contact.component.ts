@@ -1,6 +1,7 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+
 import { Component } from '@angular/core';
 import { NgForm } from '@angular/forms';
+import { finalize } from 'rxjs/operators';
 import { ContactService } from 'src/app/contactservice/contact.service';
 
 @Component({
@@ -9,42 +10,68 @@ import { ContactService } from 'src/app/contactservice/contact.service';
   styleUrls: ['./contact.component.css']
 })
 export class ContactComponent {
+
   success = false;
 
-  form = {
-    name: '',
-    phone: '',
-    email: '',
-    eventType: '',
-    date: '',
-    time: '',
-    city: '',
-    state: '',
-    pincode: '',
-    message: '',
-  };
+  isSubmitting = false;
 
-  constructor(private contactService: ContactService) {}
+  errorMessage = '';
 
- submit(form: NgForm) {
-  if (form.invalid) {
-    alert('Please fill all required fields');
-    return;
-  }
+  constructor(
+    private contactService: ContactService
+  ) {}
 
-  this.contactService.sendData(form.value).subscribe({
-    next: () => {
-      this.success = true;
-      form.resetForm();
-      alert('Message sent successfully!');
-    },
-    error: () => {
-      alert('Submission failed');
+  submit(form: NgForm): void {
+
+    // Prevent multiple clicks
+    if (this.isSubmitting) {
+      return;
     }
-  });
-}
 
-  
+    // Validate form
+    if (form.invalid) {
+      form.control.markAllAsTouched();
+      return;
+    }
 
+    // Lock the form immediately
+    this.isSubmitting = true;
+
+    this.success = false;
+    this.errorMessage = '';
+
+    // Send contact form data
+    this.contactService.sendData(form.value)
+      .pipe(
+        finalize(() => {
+          // Unlock after request completes or fails
+          this.isSubmitting = false;
+        })
+      )
+      .subscribe({
+
+        next: (response) => {
+
+          this.success = true;
+
+          // Clear the form after successful submission
+          form.resetForm();
+
+        },
+
+        error: (error) => {
+
+          console.error('Contact form error:', error);
+
+          this.success = false;
+
+          this.errorMessage =
+            'Unable to send your message. Please try again.';
+
+        }
+
+      });
+
+  }
 
 }
