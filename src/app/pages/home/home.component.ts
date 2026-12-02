@@ -1,34 +1,28 @@
-import { Component } from '@angular/core';
-
 
 import {
-  // Component,
+  Component,
   ElementRef,
   ViewChild,
-  AfterViewInit
+  AfterViewInit,
+  OnDestroy
 } from '@angular/core';
+
 @Component({
   selector: 'app-home',
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
-// export class HomeComponent {
-
-// }
-
-
-
-
-
-
-
-export class HomeComponent implements AfterViewInit {
+export class HomeComponent implements AfterViewInit, OnDestroy {
 
   @ViewChild('logoVideo')
   logoVideo!: ElementRef<HTMLVideoElement>;
 
   ngAfterViewInit(): void {
-    const video = this.logoVideo.nativeElement;
+    const video = this.logoVideo?.nativeElement;
+
+    if (!video) {
+      return;
+    }
 
     video.muted = true;
     video.defaultMuted = true;
@@ -36,9 +30,25 @@ export class HomeComponent implements AfterViewInit {
     video.loop = true;
     video.playsInline = true;
 
-    video.play().catch(error => {
-      console.warn('Automatic video playback was blocked:', error);
-    });
+    const playVideo = (): void => {
+      video.play().catch((error: unknown) => {
+        console.warn('Logo autoplay was blocked:', error);
+      });
+    };
+
+    if (video.readyState >= 2) {
+      playVideo();
+    } else {
+      video.addEventListener('canplay', playVideo, { once: true });
+      video.load();
+    }
   }
 
+  ngOnDestroy(): void {
+    const video = this.logoVideo?.nativeElement;
+
+    if (video) {
+      video.pause();
+    }
+  }
 }

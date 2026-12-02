@@ -17,6 +17,7 @@
   padding: 80px 20px;
   background: #080808;
   isolation: isolate;
+  box-sizing: border-box;
 }
 
 /* =====================================
@@ -71,6 +72,7 @@
     );
 
   backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
 /* =====================================
@@ -83,7 +85,6 @@
 
   width: 100%;
   max-width: 850px;
-
   padding: 35px 50px 40px;
 
   text-align: center;
@@ -94,7 +95,6 @@
   -webkit-backdrop-filter: blur(18px);
 
   border: 1px solid rgba(255, 204, 0, 0.35);
-
   border-radius: 28px;
 
   box-shadow:
@@ -103,6 +103,7 @@
     inset 0 0 25px rgba(255, 255, 255, 0.04);
 
   animation: cardAppear 1.2s ease-out both;
+  box-sizing: border-box;
 }
 
 @keyframes cardAppear {
@@ -121,56 +122,26 @@
    ANIMATED LOGO
 ===================================== */
 
-/* .logo-animation {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-
-background: transparent;
-
-
-  margin: 0 auto 15px;
-
-  width: 100%;
-}
-
-.brand-logo {
-  display: block;
-
-  width: clamp(200px, 35vw, 340px);
-  max-width: 100%;
-  height: auto;
-
-  object-fit: contain;
-
-  mix-blend-mode: screen;
-
-  filter:
-    drop-shadow(0 0 12px rgba(255, 190, 50, 0.35))
-    drop-shadow(0 0 25px rgba(255, 190, 50, 0.15));
-
-    background: transparent;
-}
- */
-
 .logo-animation {
   display: flex;
   justify-content: center;
   align-items: center;
+
   width: 100%;
   margin: 0 auto 20px;
 }
 
 .brand-logo {
   display: block;
+
   width: 300px;
   max-width: 100%;
   height: auto;
+
   object-fit: contain;
+
+  background: transparent;
 }
-
-
 
 /* =====================================
    MAIN TITLE
@@ -178,15 +149,11 @@ background: transparent;
 
 .title {
   font-size: clamp(2rem, 4vw, 3.3rem);
-
   font-weight: 800;
-
   color: #ffffff;
 
   line-height: 1.25;
-
   margin: 10px 0 18px;
-
   letter-spacing: 1px;
 }
 
@@ -205,7 +172,6 @@ background: transparent;
 
   -webkit-background-clip: text;
   background-clip: text;
-
   -webkit-text-fill-color: transparent;
 
   animation: goldShine 4s linear infinite;
@@ -223,13 +189,10 @@ background: transparent;
 
 .subtitle {
   color: #e3e3e3;
-
   font-size: 16px;
-
   line-height: 1.9;
 
   max-width: 690px;
-
   margin: 0 auto 25px;
 }
 
@@ -241,23 +204,19 @@ background: transparent;
   display: flex;
   justify-content: center;
   align-items: center;
-
   flex-wrap: wrap;
 
   gap: 12px;
-
   margin-bottom: 30px;
 }
 
 .hero-features span {
   color: #ffdf75;
-
   font-size: 13px;
 
   padding: 9px 14px;
 
   border: 1px solid rgba(255, 204, 0, 0.25);
-
   border-radius: 30px;
 
   background: rgba(255, 204, 0, 0.07);
@@ -269,32 +228,24 @@ background: transparent;
 
 .hero-buttons {
   display: flex;
-
   justify-content: center;
-
   gap: 18px;
-
   flex-wrap: wrap;
 }
 
 .btn {
   display: inline-flex;
-
   align-items: center;
   justify-content: center;
-
   gap: 9px;
 
   padding: 15px 30px;
 
   border-radius: 40px;
-
   font-size: 15px;
-
   font-weight: 700;
 
   text-decoration: none;
-
   transition: all 0.35s ease;
 }
 
@@ -310,15 +261,12 @@ background: transparent;
     #ff9900
   );
 
-  box-shadow:
-    0 10px 30px rgba(255, 204, 0, 0.3);
+  box-shadow: 0 10px 30px rgba(255, 204, 0, 0.3);
 }
 
 .btn-primary:hover {
   transform: translateY(-5px);
-
-  box-shadow:
-    0 15px 40px rgba(255, 204, 0, 0.55);
+  box-shadow: 0 15px 40px rgba(255, 204, 0, 0.55);
 }
 
 /* Transparent button */
@@ -327,17 +275,13 @@ background: transparent;
   color: #fff;
 
   border: 1px solid rgba(255, 255, 255, 0.7);
-
   background: rgba(255, 255, 255, 0.05);
 }
 
 .btn-secondary:hover {
   background: rgba(255, 204, 0, 0.15);
-
   border-color: #ffcc00;
-
   color: #ffdf75;
-
   transform: translateY(-5px);
 }
 
@@ -347,11 +291,8 @@ background: transparent;
 
 .hero-location {
   margin-top: 27px;
-
   color: #d0d0d0;
-
   font-size: 14px;
-
   letter-spacing: 1px;
 }
 
@@ -361,24 +302,19 @@ background: transparent;
 
 .scroll-indicator {
   position: absolute;
-
   bottom: 18px;
   left: 50%;
 
   transform: translateX(-50%);
-
   text-align: center;
 
   color: rgba(255, 255, 255, 0.7);
-
   z-index: 3;
 }
 
 .scroll-indicator p {
   font-size: 10px;
-
   letter-spacing: 3px;
-
   margin-top: 9px;
 }
 
@@ -391,7 +327,6 @@ background: transparent;
   margin: auto;
 
   border: 2px solid #ffcc00;
-
   border-radius: 20px;
 
   position: relative;
@@ -401,7 +336,6 @@ background: transparent;
   content: '';
 
   position: absolute;
-
   top: 6px;
   left: 50%;
 
@@ -409,11 +343,9 @@ background: transparent;
   height: 7px;
 
   background: #ffcc00;
-
   border-radius: 5px;
 
   transform: translateX(-50%);
-
   animation: scrollMove 1.4s infinite;
 }
 
@@ -430,39 +362,46 @@ background: transparent;
 }
 
 /* =====================================
-   WHATSAPP FLOATING BUTTON
+   FLOATING WHATSAPP BUTTON
 ===================================== */
 
 .whatsapp-float {
-  position: fixed;
+  position: fixed !important;
 
-  bottom: 25px;
-  right: 25px;
+  right: 22px;
+  bottom: 22px;
+
+  right: max(22px, env(safe-area-inset-right));
+  bottom: max(22px, env(safe-area-inset-bottom));
 
   width: 60px;
   height: 60px;
 
   display: flex;
-
   justify-content: center;
   align-items: center;
 
   background: #25D366;
+  color: #ffffff;
 
-  color: white;
-
-  font-size: 30px;
-
+  border: 2px solid rgba(255, 255, 255, 0.9);
   border-radius: 50%;
 
   text-decoration: none;
 
-  z-index: 999;
+  z-index: 99999;
 
   box-shadow:
     0 8px 25px rgba(37, 211, 102, 0.45);
 
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  -webkit-tap-highlight-color: transparent;
+}
+
+.whatsapp-icon {
+  font-size: 31px;
+  line-height: 1;
 }
 
 .whatsapp-float:hover {
@@ -470,6 +409,10 @@ background: transparent;
 
   box-shadow:
     0 10px 35px rgba(37, 211, 102, 0.65);
+}
+
+.whatsapp-float:active {
+  transform: scale(0.94);
 }
 
 /* =====================================
@@ -554,11 +497,15 @@ background: transparent;
   }
 
   .whatsapp-float {
-    width: 53px;
-    height: 53px;
+    width: 55px;
+    height: 55px;
 
-    right: 15px;
-    bottom: 15px;
+    right: max(15px, env(safe-area-inset-right));
+    bottom: max(15px, env(safe-area-inset-bottom));
+  }
+
+  .whatsapp-icon {
+    font-size: 29px;
   }
 }
 
@@ -569,7 +516,6 @@ background: transparent;
 @media (prefers-reduced-motion: reduce) {
 
   .hero-card,
-  .brand-logo,
   .title span,
   .scroll-indicator span::before,
   .hero-bg {

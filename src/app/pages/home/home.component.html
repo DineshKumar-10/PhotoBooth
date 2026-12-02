@@ -11,50 +11,24 @@
   <div class="hero-card">
 
     <!-- Animated brand logo -->
-
-
-
-    
-    <!-- <div class="logo-animation">
+    <div class="logo-animation">
       <video
+        #logoVideo
         class="brand-logo"
         autoplay
         muted
         loop
         playsinline
+        webkit-playsinline
         preload="auto"
         aria-label="Magizh Magic Touch animated logo">
 
         <source
-          src="assets/gallery/brand-logo-animation.mp4"
-          type="video/mp4">
+          src="assets/gallery/magizh-magic-touch-transparent.webm"
+          type="video/webm">
 
       </video>
-    </div> -->
-
-<div class="logo-animation">
-  <video
-    #logoVideo
-    class="brand-logo"
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="auto"
-    aria-label="Magizh Magic Touch animated logo">
-
-    <source
-      src="assets/gallery/magizh-magic-touch-transparent.webm"
-      type="video/webm">
-
-  </video>
-</div>
-
-
-
-
-
-
+    </div>
 
     <!-- Main heading -->
     <h1 class="title">
@@ -97,23 +71,26 @@
   </div>
 
   <!-- Scroll indicator -->
+  <!-- Uncomment this block if you want the scroll indicator -->
 
-  
-  <!-- <div class="scroll-indicator">
+  <!--
+  <div class="scroll-indicator">
     <span></span>
     <p>SCROLL TO EXPLORE</p>
   </div>
+  -->
 
-</section> -->
+</section>
 
-<!-- Floating WhatsApp button -->
+<!-- IMPORTANT: WhatsApp button must be OUTSIDE hero-3d section -->
 <a
   href="https://wa.me/919345544255"
   target="_blank"
   rel="noopener noreferrer"
   class="whatsapp-float"
-  aria-label="Chat with us on WhatsApp">
+  aria-label="Chat with Magizh Magic Touch on WhatsApp"
+  title="Chat with us on WhatsApp">
 
-  💬
+  <span class="whatsapp-icon">💬</span>
 
 </a>
